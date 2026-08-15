@@ -1,0 +1,2597 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Memories</title>
+
+<style>
+
+/* =========================================================
+   ★ تنظیمات اصلی طراحی
+========================================================= */
+
+:root {
+
+    --background: #82c8ff;
+    --background-light: #b9e2ff;
+
+    --text: #173653;
+
+    --heart: #ff4565;
+
+    --folder: #ffd866;
+    --folder-dark: #eeb944;
+
+    --white: #ffffff;
+
+    --radius: 12px;
+
+    --font: Arial, sans-serif;
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    min-height: 100vh;
+
+    font-family: var(--font);
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--background-light),
+            var(--background)
+        );
+
+    color: var(--text);
+
+    overflow-x: hidden;
+
+}
+
+
+/* =========================================================
+   BACKGROUND HEARTS
+========================================================= */
+
+.background-hearts {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+
+.background-heart {
+
+    position: absolute;
+
+    color: rgba(255,255,255,.20);
+
+    animation:
+        floatingHeart
+        8s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes floatingHeart {
+
+    0%,100% {
+
+        transform:
+            translateY(0)
+            rotate(-5deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-25px)
+            rotate(7deg);
+
+    }
+
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app {
+
+    position: relative;
+
+    z-index: 2;
+
+    min-height: 100vh;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.main-header {
+
+    text-align: center;
+
+    padding:
+        35px
+        20px
+        5px;
+
+}
+
+
+.main-title {
+
+    font-size:
+        clamp(
+            27px,
+            5vw,
+            48px
+        );
+
+    margin-bottom: 10px;
+
+}
+
+
+.subtitle {
+
+    font-size: 14px;
+
+    opacity: .65;
+
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.intro {
+
+    min-height: 72vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+
+.game {
+
+    position: relative;
+
+    width:
+        min(
+            900px,
+            94vw
+        );
+
+    height: 420px;
+
+}
+
+
+/* =========================================================
+   HEART TARGET
+========================================================= */
+
+.target-heart {
+
+    position: absolute;
+
+    right: 12%;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    font-size: 95px;
+
+    user-select: none;
+
+    filter:
+        drop-shadow(
+            0 10px 15px
+            rgba(0,0,0,.12)
+        );
+
+}
+
+
+.target-heart.hit {
+
+    animation:
+        heartExplosion
+        .7s
+        forwards;
+
+}
+
+
+@keyframes heartExplosion {
+
+    0% {
+
+        opacity: 1;
+
+        transform:
+            translateY(-50%)
+            scale(1);
+
+    }
+
+    35% {
+
+        transform:
+            translateY(-50%)
+            scale(.75);
+
+    }
+
+    65% {
+
+        transform:
+            translateY(-50%)
+            scale(1.6);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translateY(-50%)
+            scale(3);
+
+    }
+
+}
+
+
+/* =========================================================
+   HEART PARTICLES
+========================================================= */
+
+.explosion {
+
+    position: absolute;
+
+    right: 15%;
+
+    top: 50%;
+
+    pointer-events: none;
+
+}
+
+
+.particle {
+
+    position: absolute;
+
+    color: #ff4565;
+
+    font-size: 22px;
+
+    opacity: 0;
+
+}
+
+
+.explosion.active .particle {
+
+    animation:
+        particleExplosion
+        .9s
+        ease-out
+        forwards;
+
+}
+
+
+@keyframes particleExplosion {
+
+    0% {
+
+        opacity: 1;
+
+        transform:
+            translate(0,0)
+            scale(.3);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate(
+                var(--x),
+                var(--y)
+            )
+            scale(1.5);
+
+    }
+
+}
+
+
+/* =========================================================
+   BOW
+========================================================= */
+
+.bow-area {
+
+    position: absolute;
+
+    left: 8%;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    width: 220px;
+
+    height: 260px;
+
+}
+
+
+.bow {
+
+    position: absolute;
+
+    left: 35px;
+
+    top: 10px;
+
+    width: 100px;
+
+    height: 230px;
+
+    border-right:
+        9px solid
+        #774a2e;
+
+    border-radius:
+        0 100% 100% 0;
+
+}
+
+
+.bow-string {
+
+    position: absolute;
+
+    left: 125px;
+
+    top: 20px;
+
+    width: 2px;
+
+    height: 210px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .9
+        );
+
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.arrow {
+
+    position: absolute;
+
+    left: 87px;
+
+    top: 115px;
+
+    width: 150px;
+
+    height: 7px;
+
+    background: #493429;
+
+    border-radius: 20px;
+
+    cursor: grab;
+
+    touch-action: none;
+
+    z-index: 10;
+
+}
+
+
+/* arrow tip */
+
+.arrow::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: -18px;
+
+    top: -7px;
+
+    border-left:
+        20px solid
+        #353535;
+
+    border-top:
+        10px solid
+        transparent;
+
+    border-bottom:
+        10px solid
+        transparent;
+
+}
+
+
+/* arrow feather */
+
+.arrow::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -12px;
+
+    top: -7px;
+
+    width: 24px;
+
+    height: 21px;
+
+    background: #ff7992;
+
+    clip-path:
+        polygon(
+            100% 50%,
+            0 0,
+            25% 50%,
+            0 100%
+        );
+
+}
+
+
+/* flying */
+
+.arrow.fly {
+
+    animation:
+        shootArrow
+        .65s
+        ease-in
+        forwards;
+
+}
+
+
+@keyframes shootArrow {
+
+    from {
+
+        transform:
+            translateX(0);
+
+    }
+
+    to {
+
+        transform:
+            translateX(
+                min(
+                    61vw,
+                    555px
+                )
+            );
+
+    }
+
+}
+
+
+/* =========================================================
+   HINT
+========================================================= */
+
+.hint {
+
+    position: absolute;
+
+    bottom: 10px;
+
+    left: 20px;
+
+    padding:
+        10px
+        17px;
+
+    border-radius: 100px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .80
+        );
+
+    backdrop-filter:
+        blur(8px);
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================================
+   TWO FOLDERS SECTION
+========================================================= */
+
+.folders-section {
+
+    display: none;
+
+    padding:
+        30px
+        20px
+        80px;
+
+}
+
+
+.folders-section.show {
+
+    display: block;
+
+    animation:
+        sectionAppear
+        .5s
+        ease;
+
+}
+
+
+@keyframes sectionAppear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================================
+   TWO FOLDER LAYOUT
+========================================================= */
+
+.folders {
+
+    width:
+        min(
+            500px,
+            90%
+        );
+
+    margin:
+        50px
+        auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0,1fr)
+        );
+
+    gap: 30px;
+
+}
+
+
+/* =========================================================
+   FOLDER BUTTON
+========================================================= */
+
+.folder {
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-family: var(--font);
+
+    opacity: 0;
+
+}
+
+
+.folders-section.show .folder:nth-child(1) {
+
+    animation:
+        folderFromHeartLeft
+        .75s
+        .05s
+        forwards;
+
+}
+
+
+.folders-section.show .folder:nth-child(2) {
+
+    animation:
+        folderFromHeartRight
+        .75s
+        .15s
+        forwards;
+
+}
+
+
+@keyframes folderFromHeartLeft {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translate(
+                100px,
+                -100px
+            )
+            scale(.1)
+            rotate(15deg);
+
+    }
+
+    70% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.1);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+
+@keyframes folderFromHeartRight {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translate(
+                -100px,
+                -100px
+            )
+            scale(.1)
+            rotate(-15deg);
+
+    }
+
+    70% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.1);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+
+    }
+
+}
+
+
+/* =========================================================
+   FOLDER DESIGN
+========================================================= */
+
+.folder-card {
+
+    position: relative;
+
+    height: 155px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        var(--folder);
+
+    border-radius:
+        16px
+        22px
+        22px
+        22px;
+
+    box-shadow:
+        0 14px 30px
+        rgba(30,70,100,.12);
+
+    transition:
+        transform
+        .25s ease,
+        box-shadow
+        .25s ease;
+
+}
+
+
+/* folder tab */
+
+.folder-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -15px;
+
+    left: 0;
+
+    width: 55%;
+
+    height: 35px;
+
+    background:
+        var(--folder-dark);
+
+    border-radius:
+        12px
+        12px
+        0
+        0;
+
+    z-index: -1;
+
+}
+
+
+/* ICON */
+
+.folder-icon {
+
+    font-size: 55px;
+
+    line-height: 1;
+
+    filter:
+        drop-shadow(
+            0 5px 4px
+            rgba(0,0,0,.08)
+        );
+
+}
+
+
+/* hover */
+
+.folder:hover .folder-card {
+
+    transform:
+        translateY(-8px)
+        rotate(-2deg);
+
+    box-shadow:
+        0 20px 35px
+        rgba(30,70,100,.17);
+
+}
+
+
+.folder-name {
+
+    display: block;
+
+    margin-top: 15px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color:
+        var(--text);
+
+}
+
+
+/* =========================================================
+   GALLERY
+========================================================= */
+
+.gallery-page {
+
+    display: none;
+
+    width:
+        min(
+            1100px,
+            92%
+        );
+
+    margin: auto;
+
+    padding-bottom: 80px;
+
+}
+
+
+.gallery-page.show {
+
+    display: block;
+
+    animation:
+        galleryAppear
+        .45s
+        ease;
+
+}
+
+
+@keyframes galleryAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =========================================================
+   GALLERY HEADER
+========================================================= */
+
+.gallery-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin:
+        35px
+        0
+        25px;
+
+}
+
+
+.back-button {
+
+    border: 0;
+
+    padding:
+        11px
+        18px;
+
+    border-radius:
+        100px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .80
+        );
+
+    color:
+        var(--text);
+
+    cursor: pointer;
+
+    font-family:
+        var(--font);
+
+}
+
+
+.gallery-title {
+
+    font-size:
+        clamp(
+            25px,
+            4vw,
+            42px
+        );
+
+}
+
+
+/* =========================================================
+   PHOTO GRID
+========================================================= */
+
+.photos {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(0,1fr)
+        );
+
+    gap: 15px;
+
+}
+
+
+.photo {
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .25
+        );
+
+    cursor: pointer;
+
+}
+
+
+.photo img {
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    transition:
+        transform
+        .35s ease;
+
+}
+
+
+.photo:hover img {
+
+    transform:
+        scale(1.04);
+
+}
+
+
+/* =========================================================
+   LIGHTBOX
+========================================================= */
+
+.lightbox {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 25px;
+
+    background:
+        rgba(
+            15,
+            30,
+            45,
+            .92
+        );
+
+    backdrop-filter:
+        blur(10px);
+
+}
+
+
+.lightbox.show {
+
+    display: flex;
+
+    animation:
+        lightboxAppear
+        .3s
+        ease;
+
+}
+
+
+@keyframes lightboxAppear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+.lightbox-image {
+
+    max-width: 90vw;
+
+    max-height: 85vh;
+
+    width: auto;
+
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 25px 80px
+        rgba(0,0,0,.3);
+
+}
+
+
+/* close */
+
+.lightbox-close {
+
+    position: absolute;
+
+    top: 22px;
+
+    right: 22px;
+
+    width: 45px;
+
+    height: 45px;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color:
+        var(--text);
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+}
+
+
+/* arrows */
+
+.lightbox-arrow {
+
+    position: absolute;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    width: 48px;
+
+    height: 48px;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .90
+        );
+
+    color:
+        var(--text);
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+}
+
+
+.lightbox-prev {
+
+    left: 20px;
+
+}
+
+
+.lightbox-next {
+
+    right: 20px;
+
+}
+
+
+/* counter */
+
+.lightbox-counter {
+
+    position: absolute;
+
+    bottom: 20px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    padding:
+        8px
+        15px;
+
+    border-radius:
+        100px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .85
+        );
+
+    color:
+        var(--text);
+
+    font-size: 12px;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+
+    .main-header {
+
+        padding-top: 25px;
+
+    }
+
+
+    .game {
+
+        height: 350px;
+
+    }
+
+
+    .target-heart {
+
+        right: 3%;
+
+        font-size: 65px;
+
+    }
+
+
+    .bow-area {
+
+        left: -3%;
+
+        transform:
+            translateY(-50%)
+            scale(.72);
+
+    }
+
+
+    /* دو پوشه روی موبایل */
+
+    .folders {
+
+        width: 92%;
+
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0,1fr)
+            );
+
+        gap: 15px;
+
+    }
+
+
+    .folder-card {
+
+        height: 115px;
+
+        border-radius:
+            12px
+            16px
+            16px
+            16px;
+
+    }
+
+
+    .folder-icon {
+
+        font-size: 42px;
+
+    }
+
+
+    .folder-name {
+
+        font-size: 12px;
+
+    }
+
+
+    /* عکس‌ها دو ستونه */
+
+    .photos {
+
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0,1fr)
+            );
+
+        gap: 10px;
+
+    }
+
+
+    .gallery-header {
+
+        margin-top: 25px;
+
+    }
+
+
+    /* fullscreen */
+
+    .lightbox {
+
+        padding: 12px;
+
+    }
+
+
+    .lightbox-image {
+
+        max-width: 94vw;
+
+        max-height: 80vh;
+
+    }
+
+
+    .lightbox-arrow {
+
+        width: 38px;
+
+        height: 38px;
+
+        font-size: 24px;
+
+    }
+
+
+    .lightbox-prev {
+
+        left: 7px;
+
+    }
+
+
+    .lightbox-next {
+
+        right: 7px;
+
+    }
+
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .folder-card {
+
+        height: 100px;
+
+    }
+
+    .folder-icon {
+
+        font-size: 36px;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- قلب‌های محو بکگراند -->
+
+<div
+    class="background-hearts"
+    id="backgroundHearts">
+</div>
+
+
+
+<div class="app">
+
+
+<!-- =====================================================
+     ★ عنوان صفحه را از اینجا تغییر بده
+====================================================== -->
+
+<header class="main-header">
+
+    <h1 class="main-title">
+
+        Our Memories 💙
+
+    </h1>
+
+    <p
+        class="subtitle"
+        id="subtitle">
+
+        Pull the arrow and hit the heart
+
+    </p>
+
+</header>
+
+
+
+<!-- =====================================================
+     تیر و کمان
+====================================================== -->
+
+<section
+    class="intro"
+    id="intro">
+
+
+<div class="game">
+
+
+    <div class="bow-area">
+
+        <div class="bow"></div>
+
+        <div class="bow-string"></div>
+
+        <div
+            class="arrow"
+            id="arrow">
+        </div>
+
+    </div>
+
+
+    <div
+        class="target-heart"
+        id="targetHeart">
+
+        ❤️
+
+    </div>
+
+
+    <div
+        class="explosion"
+        id="explosion">
+
+        <span
+            class="particle"
+            style="--x:-100px;--y:-100px">
+            ♥
+        </span>
+
+        <span
+            class="particle"
+            style="--x:100px;--y:-100px">
+            ♥
+        </span>
+
+        <span
+            class="particle"
+            style="--x:140px;--y:20px">
+            ♥
+        </span>
+
+        <span
+            class="particle"
+            style="--x:-140px;--y:30px">
+            ♥
+        </span>
+
+        <span
+            class="particle"
+            style="--x:70px;--y:110px">
+            ♥
+        </span>
+
+        <span
+            class="particle"
+            style="--x:-70px;--y:110px">
+            ♥
+        </span>
+
+    </div>
+
+
+    <div class="hint">
+
+        ← Pull
+
+    </div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     دو پوشه
+====================================================== -->
+
+<section
+    class="folders-section"
+    id="foldersSection">
+
+
+<div
+    class="folders"
+    id="folders">
+</div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     گالری
+====================================================== -->
+
+<section
+    class="gallery-page"
+    id="galleryPage">
+
+
+<div class="gallery-header">
+
+
+    <button
+        class="back-button"
+        id="backButton">
+
+        ← Back
+
+    </button>
+
+
+    <h2
+        class="gallery-title"
+        id="galleryTitle">
+    </h2>
+
+
+</div>
+
+
+<div
+    class="photos"
+    id="photos">
+</div>
+
+
+</section>
+
+
+</div>
+
+
+
+<!-- =====================================================
+     نمایش بزرگ عکس
+====================================================== -->
+
+<div
+    class="lightbox"
+    id="lightbox">
+
+
+<button
+    class="lightbox-close"
+    id="lightboxClose">
+
+    ×
+
+</button>
+
+
+<button
+    class="
+        lightbox-arrow
+        lightbox-prev
+    "
+    id="lightboxPrev">
+
+    ‹
+
+</button>
+
+
+<img
+    class="lightbox-image"
+    id="lightboxImage"
+    src=""
+    alt="">
+
+
+<button
+    class="
+        lightbox-arrow
+        lightbox-next
+    "
+    id="lightboxNext">
+
+    ›
+
+</button>
+
+
+<div
+    class="lightbox-counter"
+    id="lightboxCounter">
+
+    1 / 1
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   ★★★★★ عکس‌ها را فقط از این قسمت تغییر بده ★★★★★
+
+   نیازی به URL نیست.
+
+   عکس‌های پوشه اول:
+   images/folder1/
+
+   عکس‌های پوشه دوم:
+   images/folder2/
+
+========================================================= */
+
+
+const albums = [
+
+
+/* =========================================================
+   📱 FOLDER 1
+========================================================= */
+
+{
+
+    title: "Chat Hamon 📱",
+
+    icon: "📱",
+
+    images: [
+
+        "month/Screenshot_20260815_145423_Soroush+.jpg",
+        "month/Screenshot_20260815_145228_Gap Messenger.jpg",
+        "month/Screenshot_20260815_145220_Gap Messenger.jpg",
+        "month/Screenshot_20260815_145208_Gap Messenger.jpg",
+        "month/Screenshot_20260815_145119_Gap Messenger.jpg",
+        "month/Screenshot_20260815_145051_Gap Messenger.jpg",
+        "month/Screenshot_20260815_144933_Gap Messenger.jpg"
+
+    ]
+
+},
+
+
+
+/* =========================================================
+   🖼️ FOLDER 2
+========================================================= */
+
+{
+
+    title: "Aks Hamon 🖼️",
+
+    icon: "🖼️",
+
+    images: [
+
+        "month/Screenshot_20260623_153412_Instagram.jpg",
+        "month/Screenshot_20260520_161637_ChatGPT.jpg",
+        "month/Screenshot_20260510_020620_Instagram.jpg",
+        "month/Screenshot_20260424_003936_Gallery.jpg",
+        "month/InShot_20260615_005905411.jpg",
+        "month/IMG_20260811_123904_944.jpg",
+        "month/IMG_20260727_212701_501.jpg",
+        "month/IMG_20260623_132151_528.jpg",
+        "month/IMG_20260611_013329_758.jpg",
+        "month/IMG_20260607_195810_139.jpg",
+        "month/IMG_20260531_171935_400.jpg",
+        "month/IMG_20260531_004537_849.jpg",
+        "month/IMG_20260531_004309_788.jpg",
+        "month/IMG_20260513_154157_483.jpg",
+        "month/20260710_213208.jpg",
+        "month/20260623_133442.jpg",
+        "month/20260420_162746.jpg",
+        "month/1koc88oc.jpeg",
+        "month/1koc88ht.jpeg"
+
+    ]
+
+}
+
+
+];
+
+
+
+/* =========================================================
+   BACKGROUND HEARTS
+========================================================= */
+
+const backgroundHearts =
+document.getElementById(
+    "backgroundHearts"
+);
+
+
+for (
+    let i = 0;
+    i < 40;
+    i++
+) {
+
+
+    const heart =
+    document.createElement(
+        "span"
+    );
+
+
+    heart.className =
+    "background-heart";
+
+
+    heart.textContent =
+    "♥";
+
+
+    heart.style.left =
+    Math.random() * 100 + "%";
+
+
+    heart.style.top =
+    Math.random() * 100 + "%";
+
+
+    heart.style.fontSize =
+    (
+        15
+        +
+        Math.random() * 55
+    )
+    + "px";
+
+
+    heart.style.animationDelay =
+    Math.random() * 6 + "s";
+
+
+    heart.style.animationDuration =
+    (
+        6
+        +
+        Math.random() * 6
+    )
+    + "s";
+
+
+    backgroundHearts.appendChild(
+        heart
+    );
+
+}
+
+
+
+/* =========================================================
+   CREATE TWO FOLDERS
+========================================================= */
+
+const folders =
+document.getElementById(
+    "folders"
+);
+
+
+albums.forEach(
+    (
+        album,
+        index
+    ) => {
+
+
+        const folder =
+        document.createElement(
+            "button"
+        );
+
+
+        folder.className =
+        "folder";
+
+
+        folder.innerHTML = `
+
+            <div class="folder-card">
+
+                <span class="folder-icon">
+
+                    ${album.icon}
+
+                </span>
+
+            </div>
+
+            <span class="folder-name">
+
+                ${album.title}
+
+            </span>
+
+        `;
+
+
+        folder.addEventListener(
+            "click",
+            () => openAlbum(index)
+        );
+
+
+        folders.appendChild(
+            folder
+        );
+
+
+    }
+);
+
+
+
+/* =========================================================
+   ARROW INTERACTION
+========================================================= */
+
+const arrow =
+document.getElementById(
+    "arrow"
+);
+
+
+const targetHeart =
+document.getElementById(
+    "targetHeart"
+);
+
+
+const explosion =
+document.getElementById(
+    "explosion"
+);
+
+
+const intro =
+document.getElementById(
+    "intro"
+);
+
+
+const foldersSection =
+document.getElementById(
+    "foldersSection"
+);
+
+
+let dragging = false;
+
+let startX = 0;
+
+let pull = 0;
+
+let hasShot = false;
+
+
+
+arrow.addEventListener(
+    "pointerdown",
+    (event) => {
+
+
+        if (hasShot) {
+            return;
+        }
+
+
+        dragging = true;
+
+
+        startX =
+        event.clientX;
+
+
+        arrow.style.cursor =
+        "grabbing";
+
+
+        arrow.setPointerCapture(
+            event.pointerId
+        );
+
+
+    }
+);
+
+
+
+arrow.addEventListener(
+    "pointermove",
+    (event) => {
+
+
+        if (!dragging) {
+            return;
+        }
+
+
+        const movement =
+        startX - event.clientX;
+
+
+        pull =
+        Math.max(
+            0,
+            Math.min(
+                90,
+                movement
+            )
+        );
+
+
+        arrow.style.transform =
+        `translateX(${-pull}px)`;
+
+
+    }
+);
+
+
+
+arrow.addEventListener(
+    "pointerup",
+    () => {
+
+
+        if (!dragging) {
+            return;
+        }
+
+
+        dragging = false;
+
+
+        arrow.style.cursor =
+        "grab";
+
+
+        if (pull >= 25) {
+
+            shootArrow();
+
+        }
+
+        else {
+
+            arrow.style.transform =
+            "";
+
+        }
+
+
+    }
+);
+
+
+
+/* =========================================================
+   SHOOT
+========================================================= */
+
+function shootArrow() {
+
+
+    if (hasShot) {
+        return;
+    }
+
+
+    hasShot = true;
+
+
+    arrow.style.transform =
+    "";
+
+
+    arrow.classList.add(
+        "fly"
+    );
+
+
+
+    setTimeout(
+        () => {
+
+
+            targetHeart.classList.add(
+                "hit"
+            );
+
+
+            explosion.classList.add(
+                "active"
+            );
+
+
+        },
+        480
+    );
+
+
+
+    setTimeout(
+        () => {
+
+
+            intro.style.display =
+            "none";
+
+
+            foldersSection.classList.add(
+                "show"
+            );
+
+
+            document.getElementById(
+                "subtitle"
+            ).textContent =
+            "Choose one ✨";
+
+
+        },
+        1100
+    );
+
+
+}
+
+
+
+/* =========================================================
+   GALLERY
+========================================================= */
+
+const galleryPage =
+document.getElementById(
+    "galleryPage"
+);
+
+
+const galleryTitle =
+document.getElementById(
+    "galleryTitle"
+);
+
+
+const photos =
+document.getElementById(
+    "photos"
+);
+
+
+let currentAlbum = [];
+
+let currentImageIndex = 0;
+
+
+
+/* =========================================================
+   OPEN FOLDER
+========================================================= */
+
+function openAlbum(index) {
+
+
+    const album =
+    albums[index];
+
+
+    currentAlbum =
+    album.images;
+
+
+    foldersSection.style.display =
+    "none";
+
+
+    galleryPage.classList.add(
+        "show"
+    );
+
+
+    galleryTitle.textContent =
+    album.title;
+
+
+    photos.innerHTML =
+    "";
+
+
+    album.images.forEach(
+        (
+            imagePath,
+            imageIndex
+        ) => {
+
+
+            const photo =
+            document.createElement(
+                "div"
+            );
+
+
+            photo.className =
+            "photo";
+
+
+            const image =
+            document.createElement(
+                "img"
+            );
+
+
+            image.src =
+            imagePath;
+
+
+            image.loading =
+            "lazy";
+
+
+            image.alt =
+            `${album.title} ${imageIndex + 1}`;
+
+
+            image.addEventListener(
+                "click",
+                () => {
+
+                    openLightbox(
+                        imageIndex
+                    );
+
+                }
+            );
+
+
+            photo.appendChild(
+                image
+            );
+
+
+            photos.appendChild(
+                photo
+            );
+
+
+        }
+    );
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+
+}
+
+
+
+/* =========================================================
+   BACK
+========================================================= */
+
+document.getElementById(
+    "backButton"
+)
+.addEventListener(
+    "click",
+    () => {
+
+
+        galleryPage.classList.remove(
+            "show"
+        );
+
+
+        foldersSection.style.display =
+        "block";
+
+
+    }
+);
+
+
+
+/* =========================================================
+   LIGHTBOX
+========================================================= */
+
+const lightbox =
+document.getElementById(
+    "lightbox"
+);
+
+
+const lightboxImage =
+document.getElementById(
+    "lightboxImage"
+);
+
+
+const lightboxCounter =
+document.getElementById(
+    "lightboxCounter"
+);
+
+
+
+function openLightbox(index) {
+
+
+    currentImageIndex =
+    index;
+
+
+    updateLightbox();
+
+
+    lightbox.classList.add(
+        "show"
+    );
+
+
+    document.body.style.overflow =
+    "hidden";
+
+
+}
+
+
+
+function updateLightbox() {
+
+
+    lightboxImage.src =
+    currentAlbum[
+        currentImageIndex
+    ];
+
+
+    lightboxCounter.textContent =
+    `${currentImageIndex + 1} / ${currentAlbum.length}`;
+
+
+}
+
+
+
+/* NEXT */
+
+function nextImage() {
+
+
+    currentImageIndex =
+    (
+        currentImageIndex + 1
+    )
+    %
+    currentAlbum.length;
+
+
+    updateLightbox();
+
+
+}
+
+
+
+/* PREVIOUS */
+
+function previousImage() {
+
+
+    currentImageIndex =
+    (
+        currentImageIndex
+        - 1
+        +
+        currentAlbum.length
+    )
+    %
+    currentAlbum.length;
+
+
+    updateLightbox();
+
+
+}
+
+
+
+/* CLOSE */
+
+function closeLightbox() {
+
+
+    lightbox.classList.remove(
+        "show"
+    );
+
+
+    document.body.style.overflow =
+    "";
+
+
+}
+
+
+
+document.getElementById(
+    "lightboxNext"
+)
+.addEventListener(
+    "click",
+    nextImage
+);
+
+
+
+document.getElementById(
+    "lightboxPrev"
+)
+.addEventListener(
+    "click",
+    previousImage
+);
+
+
+
+document.getElementById(
+    "lightboxClose"
+)
+.addEventListener(
+    "click",
+    closeLightbox
+);
+
+
+
+lightbox.addEventListener(
+    "click",
+    (event) => {
+
+
+        if (
+            event.target
+            ===
+            lightbox
+        ) {
+
+            closeLightbox();
+
+        }
+
+
+    }
+);
+
+
+
+/* =========================================================
+   KEYBOARD
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    (event) => {
+
+
+        if (
+            !lightbox.classList.contains(
+                "show"
+            )
+        ) {
+
+            return;
+
+        }
+
+
+        if (
+            event.key ===
+            "Escape"
+        ) {
+
+            closeLightbox();
+
+        }
+
+
+        if (
+            event.key ===
+            "ArrowRight"
+        ) {
+
+            nextImage();
+
+        }
+
+
+        if (
+            event.key ===
+            "ArrowLeft"
+        ) {
+
+            previousImage();
+
+        }
+
+
+    }
+);
+
+
+
+/* =========================================================
+   MOBILE SWIPE
+========================================================= */
+
+let touchStartX = 0;
+
+
+lightbox.addEventListener(
+    "touchstart",
+    (event) => {
+
+
+        touchStartX =
+        event.touches[0].clientX;
+
+
+    },
+    {
+        passive: true
+    }
+);
+
+
+
+lightbox.addEventListener(
+    "touchend",
+    (event) => {
+
+
+        const touchEndX =
+        event.changedTouches[0].clientX;
+
+
+        const difference =
+        touchEndX
+        -
+        touchStartX;
+
+
+        if (
+            Math.abs(
+                difference
+            )
+            < 50
+        ) {
+
+            return;
+
+        }
+
+
+        if (
+            difference < 0
+        ) {
+
+            nextImage();
+
+        }
+
+        else {
+
+            previousImage();
+
+        }
+
+
+    },
+    {
+        passive: true
+    }
+);
+
+
+</script>
+
+</body>
+</html>
+```
+
